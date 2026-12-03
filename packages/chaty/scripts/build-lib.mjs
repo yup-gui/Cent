@@ -2,6 +2,7 @@ import { build } from 'vite';
 import postcss from 'postcss';
 import { execFileSync } from 'node:child_process';
 import { cpSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { createRequire } from 'node:module';
 import { resolve, dirname, relative } from 'node:path';
 import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
@@ -10,7 +11,10 @@ const pkg = JSON.parse(readFileSync('package.json', 'utf8'));
 const external = Object.keys({...pkg.dependencies, ...pkg.peerDependencies}).filter(x => x !== '@glink25/agent-core');
 await build({ configFile: false, publicDir: false, plugins: [react()], build: { lib: { entry: Object.fromEntries(Object.entries(entries).map(([k,v]) => [k, resolve('src', v + '.ts')])), formats: ['es'], fileName: (_, name) => name + '.js' }, rollupOptions: { external: id => external.some(name => id === name || id.startsWith(name + '/')) } } });
 // Declarations retain the source module graph, including the private core, inside the tarball.
-execFileSync('pnpm', ['exec', 'tsc', '-p', 'tsconfig.lib.json'], { stdio: 'inherit' });
+// Run tsc through the current Node binary and resolve it from this package, so the
+// build works on Windows too (there is no spawnable `pnpm` executable there).
+const require = createRequire(import.meta.url);
+execFileSync(process.execPath, [require.resolve('typescript/lib/tsc.js'), '-p', 'tsconfig.lib.json'], { stdio: 'inherit' });
 function rewrite(dir) {
  for (const entry of readdirSync(dir, {withFileTypes:true})) {
   const path = resolve(dir, entry.name);
