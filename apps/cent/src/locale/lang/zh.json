@@ -895,5 +895,20 @@
   "attachment-download": "下载附件",
   "attachment-load-failed": "附件加载失败",
   "attachment-download-failed": "附件下载失败，请重试",
-  "attachment-retry": "重试"
+  "attachment-retry": "重试",
+  "balance": "余额",
+  "balance-settings": "余额设置",
+  "balance-not-set": "未设置余额",
+  "balance-description": "输入你现在手上的总余额。保存后，新账单会自动加收入、减支出；设置之前的账单不会重复计算。",
+  "balance-current": "当前余额",
+  "balance-invalid": "请输入有效金额",
+  "balance-saved": "余额已保存",
+  "balance-save-failed": "余额保存失败",
+  "balance-clear": "清除余额",
+  "balance-cleared": "余额设置已清除",
+  "balance-stale": "本位币已变更，请重新设置余额",
+  "balance-recalculate": "请重新设置",
+  "balance-updated-at": "更新于 {{time}}",
+  "balance-amount-placeholder": "例如 1234.56",
+  "balance-help": "余额 = 保存时的金额 + 之后的收入 - 之后的支出。"
 }

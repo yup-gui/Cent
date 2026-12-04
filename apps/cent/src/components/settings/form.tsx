@@ -16,6 +16,7 @@ import WidgetSettings from "../widget";
 import AboutSettingsItem, { AdvancedGuideItem } from "./about";
 import AgentApiSettingsItem from "./agent-api";
 import AssistantSettingsItem from "./assistant";
+import BalanceSettingsItem from "./balance";
 import LabSettingsItem from "./lab";
 import LanguageSettingsItem from "./language";
 import MapSettingsItem from "./map-settings";
@@ -142,6 +143,7 @@ export default function SettingsForm({
                             <CategorySettingsItem />
                             <TagSettingsItem />
                             <Budget />
+                            <BalanceSettingsItem />
                             <ScheduledSettingsItems />
                             <CurrencySettingsItem />
                         </div>

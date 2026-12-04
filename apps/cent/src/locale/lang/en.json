@@ -884,5 +884,20 @@
   "attachment-download": "Download attachment",
   "attachment-load-failed": "Unable to load attachment",
   "attachment-download-failed": "Unable to download attachment. Please retry.",
-  "attachment-retry": "Retry"
+  "attachment-retry": "Retry",
+  "balance": "Balance",
+  "balance-settings": "Balance settings",
+  "balance-not-set": "Balance not set",
+  "balance-description": "Enter your current total balance. New bills will add income and subtract expenses; bills before this setting are not counted again.",
+  "balance-current": "Current balance",
+  "balance-invalid": "Enter a valid amount",
+  "balance-saved": "Balance saved",
+  "balance-save-failed": "Could not save balance",
+  "balance-clear": "Clear balance",
+  "balance-cleared": "Balance setting cleared",
+  "balance-stale": "The base currency changed. Please set the balance again.",
+  "balance-recalculate": "Set again",
+  "balance-updated-at": "Updated {{time}}",
+  "balance-amount-placeholder": "e.g. 1234.56",
+  "balance-help": "Balance = amount at save time + later income - later expenses."
 }

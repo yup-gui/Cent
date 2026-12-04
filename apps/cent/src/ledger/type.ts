@@ -138,6 +138,17 @@ export type GlobalMeta = {
     };
     // Widget列表
     widgets?: Widget[];
+    // 用户手动设置的当前余额基准，之后的账单会自动加减
+    balance?: Balance;
+};
+
+export type Balance = {
+    /** 设置时的余额，整数金额，10000:1 */
+    amount: Amount;
+    /** 设置时间；只有此时间之后的账单参与余额计算 */
+    updatedAt: number;
+    /** 设置时使用的本位币；本位币变化后需要重新设置 */
+    currency?: string;
 };
 
 // 这是最终导出的核心JSON数据结构，使用这个数据结构可以直接被解析成可以识别的数据

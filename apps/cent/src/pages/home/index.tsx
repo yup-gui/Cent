@@ -6,6 +6,7 @@ import { useShallow } from "zustand/shallow";
 import { StorageAPI } from "@/api/storage";
 import CloudLoopIcon from "@/assets/icons/cloud-loop.svg?react";
 import AnimatedNumber from "@/components/animated-number";
+import BalanceCard from "@/components/balance/card";
 import { showBookGuide } from "@/components/book/util";
 import BudgetCard from "@/components/budget/card";
 import { HintTooltip } from "@/components/hint";
@@ -208,6 +209,7 @@ export default function Page() {
                         </button>
                     )}
                 </div>
+                <BalanceCard />
                 <Promotion />
                 {homeWidgets.length > 0 && (
                     <div className="w-full flex flex-col gap-1">

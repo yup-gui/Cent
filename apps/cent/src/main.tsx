@@ -6,6 +6,7 @@ import { createRoot } from "react-dom/client";
 import "./index.css";
 
 import Login from "./components/login";
+import { BalanceSettingsProvider } from "./components/settings/balance";
 import { MapConfigFormProvider } from "./components/settings/map-settings";
 import { initIntl, LocaleProvider } from "./locale/index";
 import { measure } from "./measurement";
@@ -30,6 +31,7 @@ initIntl(lang).then(() => {
                 </Suspense>
                 <Login />
                 <MapConfigFormProvider />
+                <BalanceSettingsProvider />
             </LocaleProvider>
         </StrictMode>,
     );
